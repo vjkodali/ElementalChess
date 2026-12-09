@@ -28,20 +28,37 @@ If playing elemental chess, the abilities will need to be tracked by the players
 4) The pieces and their abilities are as follows:
 
 Earth Pawn – Moves only one square forward when not capturing, captures like a normal chess pawn. Ability - Protect: Makes a bordering friendly piece invulnerable for one turn.
+
 Fire Pawn – Moves like a pawn in normal chess. Incinerate: trades one-for-one with piece in square directly in front.
+
 Water Pawn – Moves like a pawn in normal chess, but can also move backwards one square. Ability - Douse: Makes an adjacent enemy piece unable to use ability next turn.
+
 Earth Knight – Moves like a knight in normal chess. Trample: Destroys all pieces within one square.
+
 Fire Knight – Moves like a knight in normal chess. Ring of fire: All adjacent enemies are unable to move next turn.
+
 Water Knight – Moves like a knight in normal chess. Glaciate: All adjacent enemies unable to use abilities.
+
 Earth Bishop – Moves like a bishop in normal chess. Mud shot: Kills any piece from range in a diagonal within 3 squares.
+
 Fire Bishop – Moves like a bishop in normal chess. Fire ball: Kills all pieces within a single diagonal direction.
+
 Water Bishop - Moves like a bishop in normal chess. Well of revival: Revives a captured pawn, place within one square of this piece.
+
 Earth Rook – Moves like a rook in normal chess. Quick sand: Roots an uninterupted enemy piece in any horizontal/vertical direction for 3 turns.
+
 Fire Rook – Moves like a rook in normal chess. Volcanic eruption: Self destructs and destroys all pieces within a two square radius.
+
 Water Rook  - Moves like a rook in normal chess. Flash flood: Destroys all pieces in one horizontal and one vertical direction.
+
 Earth Queen – Moves like a queen in normal chess. Rock Slide: Kills 3 random opponent pieces and self-destructs in the process.
+
 Fire Queen – Moves like a queen in normal chess. Inferno: Kills all pieces in all horizontal, vertical, and diagonal directions, self-destructing in the process.
+
 Water Queen – Moves like a queen in normal chess. Blizzard: All pieces in any horizontal, vertical, and diagonal directions cannot move for 3 turns.
+
 Earth King – Moves like a king in normal chess. Sentinel: King is invulnerable for 3 turns. Cannot be used consecutively.
+
 Fire King – Moves like a king in normal chess. Flame body: Anyone who attacks a piece adjacent to this piece for next 3 turns dies.
+
 Water King – Moves like a king in normal chess. Formless: King can slip away and teleport to any square on the board. Can only be used once per 3 turns.
