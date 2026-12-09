@@ -1,14 +1,18 @@
 Upon starting the application, a full-screen window will display with a chess board display. Placeholder names "Player 1" and "Player 2" will display on either side of the board, indicating which side of pieces each player controls.
+<img width="1245" height="886" alt="image" src="https://github.com/user-attachments/assets/cb124c21-2f23-48a0-b9b2-a48eda875bec" />
 
 1) Click "New Game" to start. A menu will display prompting the user to enter a name and element for Player 1.
+<img width="686" height="321" alt="image" src="https://github.com/user-attachments/assets/755934b4-dec3-4c3f-b3d2-666fa56d6ded" />
 
 2) Enter a non-empty input for Player 1's name and select an element from the dropdown list. Click the "Confirm" button when ready.
 
 3) Player 2 will now be prompted to do the same as Player 1. Do the same and click "Confirm". Player 2 is not permitted to select the same element as Player 1.
+<img width="1345" height="880" alt="image" src="https://github.com/user-attachments/assets/15a054b4-49c8-483b-aa7b-1965d616aeb2" />
 
 Both player's names and element choices should be updated on their respective side of the board. The board populates with pieces of the correct element next to each player. Earth pieces will display brown, fire pieces will be red, and water pieces will appear blue. A new prompt displays, telling the user to input coordinates for the starting and ending square of a move.
 
 4) In the top TextFields, Player 1 should enter the index for the column number of the piece they want to move. The far left column is 0 and the far right column is 7. Do the same for the row number of the piece they want to move. In the bottom two TextFields, input the column and row indices for the square they want the piece to move to. Once complete, click "Play Move" and the piece will move as instructed.
+<img width="1365" height="890" alt="image" src="https://github.com/user-attachments/assets/1f1f4667-496b-4513-91f8-2f95b6e15204" />
 
 5) Next, Player 2 should do the same thing for their move. The two players will alternate turns until the game reaches a conclusion. 
 
