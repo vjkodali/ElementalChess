@@ -20,7 +20,7 @@ public class WaterBishop extends Bishop {
         imageViewWB.setFitWidth(75);
         imageViewWB.setFitHeight(75);
     }
-    public ImageView getImageViewWB() {
+    public ImageView getImageView() {
         return imageViewWB;
     }
 }

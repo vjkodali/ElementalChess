@@ -20,7 +20,7 @@ public class WaterKnight extends Knight {
         imageViewWN.setFitWidth(75);
         imageViewWN.setFitHeight(75);
     }
-    public ImageView getImageViewWN() {
+    public ImageView getImageView() {
         return imageViewWN;
     }
 }

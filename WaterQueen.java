@@ -20,7 +20,7 @@ public class WaterQueen extends Queen {
         imageViewWQ.setFitWidth(75);
         imageViewWQ.setFitHeight(75);
     }
-    public ImageView getImageViewWQ() {
+    public ImageView getImageView() {
         return imageViewWQ;
     }
 }

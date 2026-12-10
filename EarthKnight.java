@@ -20,7 +20,7 @@ public class EarthKnight extends Knight {
         imageViewEN.setFitWidth(75);
         imageViewEN.setFitHeight(75);
     }
-    public ImageView getImageViewEN() {
+    public ImageView getImageView() {
         return imageViewEN;
     }
 }

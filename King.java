@@ -4,10 +4,12 @@
  */
 package com.mycompany.elementalchess;
 
+import javafx.scene.image.ImageView;
+
 /**
  *
  * @author vijay
  */
-public class King extends Piece {
-    
+public abstract class King extends Piece {
+    public abstract ImageView getImageView();
 }

@@ -20,7 +20,7 @@ public class EarthKing extends King {
         imageViewEK.setFitWidth(75);
         imageViewEK.setFitHeight(75);
     }
-    public ImageView getImageViewEK() {
+    public ImageView getImageView() {
         return imageViewEK;
     }
 }

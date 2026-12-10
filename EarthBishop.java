@@ -20,7 +20,7 @@ public class EarthBishop extends Bishop {
         imageViewEB.setFitWidth(75);
         imageViewEB.setFitHeight(75);
     }
-    public ImageView getImageViewEB() {
+    public ImageView getImageView() {
         return imageViewEB;
     }
 }

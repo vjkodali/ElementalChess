@@ -20,7 +20,7 @@ public class WaterKing extends King {
         imageViewWK.setFitWidth(75);
         imageViewWK.setFitHeight(75);
     }
-    public ImageView getImageViewWK() {
+    public ImageView getImageView() {
         return imageViewWK;
     }
 }

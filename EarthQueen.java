@@ -20,7 +20,7 @@ public class EarthQueen extends Queen {
         imageViewEQ.setFitWidth(75);
         imageViewEQ.setFitHeight(75);
     }
-    public ImageView getImageViewEQ() {
+    public ImageView getImageView() {
         return imageViewEQ;
     }
 }

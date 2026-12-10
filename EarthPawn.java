@@ -20,7 +20,7 @@ public class EarthPawn extends Pawn {
         imageViewEP.setFitWidth(75);
         imageViewEP.setFitHeight(75);
     }
-    public ImageView getImageViewEP() {
+    public ImageView getImageView() {
         return imageViewEP;
     }
 }

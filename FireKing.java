@@ -11,7 +11,7 @@ import javafx.scene.image.ImageView;
  *
  * @author vijay
  */
-public class FireKing {
+public class FireKing extends King {
     private ImageView imageViewFK;
     
     public FireKing () {
@@ -20,7 +20,7 @@ public class FireKing {
         imageViewFK.setFitWidth(75);
         imageViewFK.setFitHeight(75);
     }
-    public ImageView getImageViewFK() {
+    public ImageView getImageView() {
         return imageViewFK;
     }
 }

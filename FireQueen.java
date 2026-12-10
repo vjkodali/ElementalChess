@@ -11,7 +11,7 @@ import javafx.scene.image.ImageView;
  *
  * @author vijay
  */
-public class FireQueen {
+public class FireQueen extends Queen {
     private ImageView imageViewFQ;
     
     public FireQueen () {
@@ -20,7 +20,7 @@ public class FireQueen {
         imageViewFQ.setFitWidth(75);
         imageViewFQ.setFitHeight(75);
     }
-    public ImageView getImageViewFQ() {
+    public ImageView getImageView() {
         return imageViewFQ;
     }
 }

@@ -20,7 +20,7 @@ public class FireKnight extends Knight {
         imageViewFN.setFitWidth(75);
         imageViewFN.setFitHeight(75);
     }
-    public ImageView getImageViewFN() {
+    public ImageView getImageView() {
         return imageViewFN;
     }
 }

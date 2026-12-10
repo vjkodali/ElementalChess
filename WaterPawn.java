@@ -20,7 +20,7 @@ public class WaterPawn extends Pawn {
         imageViewWP.setFitWidth(75);
         imageViewWP.setFitHeight(75);
     }
-    public ImageView getImageViewWP() {
+    public ImageView getImageView() {
         return imageViewWP;
     }
 }

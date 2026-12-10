@@ -20,7 +20,7 @@ public class FirePawn extends Pawn {
         imageViewFP.setFitWidth(75);
         imageViewFP.setFitHeight(75);
     }
-    public ImageView getImageViewFP() {
+    public ImageView getImageView() {
         return imageViewFP;
     }
 }

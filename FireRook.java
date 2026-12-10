@@ -20,7 +20,7 @@ public class FireRook extends Rook {
         imageViewFR.setFitWidth(75);
         imageViewFR.setFitHeight(75);
     }
-    public ImageView getImageViewFR() {
+    public ImageView getImageView() {
         return imageViewFR;
     }
 }

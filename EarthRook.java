@@ -20,7 +20,7 @@ public class EarthRook extends Rook {
         imageViewER.setFitWidth(75);
         imageViewER.setFitHeight(75);
     }
-    public ImageView getImageViewER() {
+    public ImageView getImageView() {
         return imageViewER;
     }
 }

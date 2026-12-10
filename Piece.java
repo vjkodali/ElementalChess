@@ -4,14 +4,16 @@
  */
 package com.mycompany.elementalchess;
 
+import javafx.scene.image.ImageView;
+
 /**
  *
  * @author vijay
  */
-public class Piece {
+public abstract class Piece {
 //Represents a piece of any type, player, or element.
 private String name;
-private boolean player;
+protected boolean player;
 private String element;
 private String ability;
 //Constructor: Sets placeholders for each variable.
@@ -62,4 +64,6 @@ public String getAbility()
 {
     return ability;
 }
+
+public abstract ImageView getImageView();
 }

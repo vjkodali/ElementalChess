@@ -20,7 +20,7 @@ public class WaterRook extends Rook {
         imageViewWR.setFitWidth(75);
         imageViewWR.setFitHeight(75);
     }
-    public ImageView getImageViewWR() {
+    public ImageView getImageView() {
         return imageViewWR;
     }
 }

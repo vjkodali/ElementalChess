@@ -9,11 +9,13 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -113,6 +115,32 @@ public class ElementalChess extends Application {
                        startNewGame.getChildren().add(whereToMovePieceColumn);
                        startNewGame.getChildren().add(whereToMovePieceRow);
                        startNewGame.getChildren().add(playMove);
+                       playMove.setOnAction(event2 -> {
+                           int targetColumn = Integer.parseInt(whereToMovePieceColumn.getText());
+                           int targetRow = Integer.parseInt(whereToMovePieceRow.getText());
+                           root.getChildren().removeIf(node -> 
+                                node instanceof ImageView &&
+                                GridPane.getColumnIndex(node) != null && GridPane.getColumnIndex(node) == targetColumn &&
+                                GridPane.getRowIndex(node) != null && GridPane.getRowIndex(node) == targetRow
+                            );
+                           int startingColumn = Integer.parseInt(pieceToMoveColumn.getText());
+                           int startingRow = Integer.parseInt(pieceToMoveRow.getText());
+                           for (Node node : root.getChildren()) {
+                                if (node instanceof ImageView) {
+                                    int col = GridPane.getColumnIndex(node) == null
+                                        ? 0 : GridPane.getColumnIndex(node);
+
+                                    int row = GridPane.getRowIndex(node) == null
+                                        ? 0 : GridPane.getRowIndex(node);
+
+                                    if (col == startingColumn && row == startingRow) {
+                                        GridPane.setColumnIndex(node, targetColumn);
+                                        GridPane.setRowIndex(node, targetRow);
+                                        break;
+                                    }
+                                }
+                            }
+                       });
                        selectPieceToMove.setTranslateY(inputPlayer.getTranslateY() + 100);
                        pieceToMoveColumn.setTranslateY(inputPlayer.getTranslateY() + 100);
                        pieceToMoveRow.setTranslateY(inputPlayer.getTranslateY() + 100);
@@ -157,22 +185,22 @@ public class ElementalChess extends Application {
             EarthRook earthRook2 = new EarthRook();
             EarthQueen earthQueen = new EarthQueen();
             EarthKing earthKing = new EarthKing();
-            board.add(earthPawn1.getImageViewEP(), 0, 6);
-            board.add(earthPawn2.getImageViewEP(), 1, 6);
-            board.add(earthPawn3.getImageViewEP(), 2, 6);
-            board.add(earthPawn4.getImageViewEP(), 3, 6);
-            board.add(earthPawn5.getImageViewEP(), 4, 6);
-            board.add(earthPawn6.getImageViewEP(), 5, 6);
-            board.add(earthPawn7.getImageViewEP(), 6, 6);
-            board.add(earthPawn8.getImageViewEP(), 7, 6);
-            board.add(earthKnight1.getImageViewEN(), 1, 7);
-            board.add(earthKnight2.getImageViewEN(), 6, 7);
-            board.add(earthBishop1.getImageViewEB(), 2, 7);
-            board.add(earthBishop2.getImageViewEB(), 5, 7);
-            board.add(earthRook1.getImageViewER(), 0, 7);
-            board.add(earthRook2.getImageViewER(), 7, 7);
-            board.add(earthQueen.getImageViewEQ(), 3, 7);
-            board.add(earthKing.getImageViewEK(), 4, 7);
+            board.add(earthPawn1.getImageView(), 0, 6);
+            board.add(earthPawn2.getImageView(), 1, 6);
+            board.add(earthPawn3.getImageView(), 2, 6);
+            board.add(earthPawn4.getImageView(), 3, 6);
+            board.add(earthPawn5.getImageView(), 4, 6);
+            board.add(earthPawn6.getImageView(), 5, 6);
+            board.add(earthPawn7.getImageView(), 6, 6);
+            board.add(earthPawn8.getImageView(), 7, 6);
+            board.add(earthKnight1.getImageView(), 1, 7);
+            board.add(earthKnight2.getImageView(), 6, 7);
+            board.add(earthBishop1.getImageView(), 2, 7);
+            board.add(earthBishop2.getImageView(), 5, 7);
+            board.add(earthRook1.getImageView(), 0, 7);
+            board.add(earthRook2.getImageView(), 7, 7);
+            board.add(earthQueen.getImageView(), 3, 7);
+            board.add(earthKing.getImageView(), 4, 7);
         }
         else if (player1Element.equals("Fire")) {
             FirePawn firePawn1 = new FirePawn();
@@ -191,22 +219,22 @@ public class ElementalChess extends Application {
             FireRook fireRook2 = new FireRook();
             FireQueen fireQueen = new FireQueen();
             FireKing fireKing = new FireKing();
-            board.add(firePawn1.getImageViewFP(), 0, 6);
-            board.add(firePawn2.getImageViewFP(), 1, 6);
-            board.add(firePawn3.getImageViewFP(), 2, 6);
-            board.add(firePawn4.getImageViewFP(), 3, 6);
-            board.add(firePawn5.getImageViewFP(), 4, 6);
-            board.add(firePawn6.getImageViewFP(), 5, 6);
-            board.add(firePawn7.getImageViewFP(), 6, 6);
-            board.add(firePawn8.getImageViewFP(), 7, 6);
-            board.add(fireKnight1.getImageViewFN(), 1, 7);
-            board.add(fireKnight2.getImageViewFN(), 6, 7);
-            board.add(fireBishop1.getImageViewFB(), 2, 7);
-            board.add(fireBishop2.getImageViewFB(), 5, 7);
-            board.add(fireRook1.getImageViewFR(), 0, 7);
-            board.add(fireRook2.getImageViewFR(), 7, 7);
-            board.add(fireQueen.getImageViewFQ(), 3, 7);
-            board.add(fireKing.getImageViewFK(), 4, 7);
+            board.add(firePawn1.getImageView(), 0, 6);
+            board.add(firePawn2.getImageView(), 1, 6);
+            board.add(firePawn3.getImageView(), 2, 6);
+            board.add(firePawn4.getImageView(), 3, 6);
+            board.add(firePawn5.getImageView(), 4, 6);
+            board.add(firePawn6.getImageView(), 5, 6);
+            board.add(firePawn7.getImageView(), 6, 6);
+            board.add(firePawn8.getImageView(), 7, 6);
+            board.add(fireKnight1.getImageView(), 1, 7);
+            board.add(fireKnight2.getImageView(), 6, 7);
+            board.add(fireBishop1.getImageView(), 2, 7);
+            board.add(fireBishop2.getImageView(), 5, 7);
+            board.add(fireRook1.getImageView(), 0, 7);
+            board.add(fireRook2.getImageView(), 7, 7);
+            board.add(fireQueen.getImageView(), 3, 7);
+            board.add(fireKing.getImageView(), 4, 7);
         }
         else {
             WaterPawn waterPawn1 = new WaterPawn();
@@ -225,22 +253,22 @@ public class ElementalChess extends Application {
             WaterRook waterRook2 = new WaterRook();
             WaterQueen waterQueen = new WaterQueen();
             WaterKing waterKing = new WaterKing();
-            board.add(waterPawn1.getImageViewWP(), 0, 6);
-            board.add(waterPawn2.getImageViewWP(), 1, 6);
-            board.add(waterPawn3.getImageViewWP(), 2, 6);
-            board.add(waterPawn4.getImageViewWP(), 3, 6);
-            board.add(waterPawn5.getImageViewWP(), 4, 6);
-            board.add(waterPawn6.getImageViewWP(), 5, 6);
-            board.add(waterPawn7.getImageViewWP(), 6, 6);
-            board.add(waterPawn8.getImageViewWP(), 7, 6);
-            board.add(waterKnight1.getImageViewWN(), 1, 7);
-            board.add(waterKnight2.getImageViewWN(), 6, 7);
-            board.add(waterBishop1.getImageViewWB(), 2, 7);
-            board.add(waterBishop2.getImageViewWB(), 5, 7);
-            board.add(waterRook1.getImageViewWR(), 0, 7);
-            board.add(waterRook2.getImageViewWR(), 7, 7);
-            board.add(waterQueen.getImageViewWQ(), 3, 7);
-            board.add(waterKing.getImageViewWK(), 4, 7);
+            board.add(waterPawn1.getImageView(), 0, 6);
+            board.add(waterPawn2.getImageView(), 1, 6);
+            board.add(waterPawn3.getImageView(), 2, 6);
+            board.add(waterPawn4.getImageView(), 3, 6);
+            board.add(waterPawn5.getImageView(), 4, 6);
+            board.add(waterPawn6.getImageView(), 5, 6);
+            board.add(waterPawn7.getImageView(), 6, 6);
+            board.add(waterPawn8.getImageView(), 7, 6);
+            board.add(waterKnight1.getImageView(), 1, 7);
+            board.add(waterKnight2.getImageView(), 6, 7);
+            board.add(waterBishop1.getImageView(), 2, 7);
+            board.add(waterBishop2.getImageView(), 5, 7);
+            board.add(waterRook1.getImageView(), 0, 7);
+            board.add(waterRook2.getImageView(), 7, 7);
+            board.add(waterQueen.getImageView(), 3, 7);
+            board.add(waterKing.getImageView(), 4, 7);
         }
         if (player2Element.equals("Earth")) {
             EarthPawn earthPawn1 = new EarthPawn();
@@ -259,22 +287,22 @@ public class ElementalChess extends Application {
             EarthRook earthRook2 = new EarthRook();
             EarthQueen earthQueen = new EarthQueen();
             EarthKing earthKing = new EarthKing();
-            board.add(earthPawn1.getImageViewEP(), 0, 1);
-            board.add(earthPawn2.getImageViewEP(), 1, 1);
-            board.add(earthPawn3.getImageViewEP(), 2, 1);
-            board.add(earthPawn4.getImageViewEP(), 3, 1);
-            board.add(earthPawn5.getImageViewEP(), 4, 1);
-            board.add(earthPawn6.getImageViewEP(), 5, 1);
-            board.add(earthPawn7.getImageViewEP(), 6, 1);
-            board.add(earthPawn8.getImageViewEP(), 7, 1);
-            board.add(earthKnight1.getImageViewEN(), 1, 0);
-            board.add(earthKnight2.getImageViewEN(), 6, 0);
-            board.add(earthBishop1.getImageViewEB(), 2, 0);
-            board.add(earthBishop2.getImageViewEB(), 5, 0);
-            board.add(earthRook1.getImageViewER(), 0, 0);
-            board.add(earthRook2.getImageViewER(), 7, 0);
-            board.add(earthQueen.getImageViewEQ(), 3, 0);
-            board.add(earthKing.getImageViewEK(), 4, 0);
+            board.add(earthPawn1.getImageView(), 0, 1);
+            board.add(earthPawn2.getImageView(), 1, 1);
+            board.add(earthPawn3.getImageView(), 2, 1);
+            board.add(earthPawn4.getImageView(), 3, 1);
+            board.add(earthPawn5.getImageView(), 4, 1);
+            board.add(earthPawn6.getImageView(), 5, 1);
+            board.add(earthPawn7.getImageView(), 6, 1);
+            board.add(earthPawn8.getImageView(), 7, 1);
+            board.add(earthKnight1.getImageView(), 1, 0);
+            board.add(earthKnight2.getImageView(), 6, 0);
+            board.add(earthBishop1.getImageView(), 2, 0);
+            board.add(earthBishop2.getImageView(), 5, 0);
+            board.add(earthRook1.getImageView(), 0, 0);
+            board.add(earthRook2.getImageView(), 7, 0);
+            board.add(earthQueen.getImageView(), 3, 0);
+            board.add(earthKing.getImageView(), 4, 0);
         }
         else if (player2Element.equals("Fire")) {
             FirePawn firePawn1 = new FirePawn();
@@ -293,22 +321,22 @@ public class ElementalChess extends Application {
             FireRook fireRook2 = new FireRook();
             FireQueen fireQueen = new FireQueen();
             FireKing fireKing = new FireKing();
-            board.add(firePawn1.getImageViewFP(), 0, 1);
-            board.add(firePawn2.getImageViewFP(), 1, 1);
-            board.add(firePawn3.getImageViewFP(), 2, 1);
-            board.add(firePawn4.getImageViewFP(), 3, 1);
-            board.add(firePawn5.getImageViewFP(), 4, 1);
-            board.add(firePawn6.getImageViewFP(), 5, 1);
-            board.add(firePawn7.getImageViewFP(), 6, 1);
-            board.add(firePawn8.getImageViewFP(), 7, 1);
-            board.add(fireKnight1.getImageViewFN(), 1, 0);
-            board.add(fireKnight2.getImageViewFN(), 6, 0);
-            board.add(fireBishop1.getImageViewFB(), 2, 0);
-            board.add(fireBishop2.getImageViewFB(), 5, 0);
-            board.add(fireRook1.getImageViewFR(), 0, 0);
-            board.add(fireRook2.getImageViewFR(), 7, 0);
-            board.add(fireQueen.getImageViewFQ(), 3, 0);
-            board.add(fireKing.getImageViewFK(), 4, 0);
+            board.add(firePawn1.getImageView(), 0, 1);
+            board.add(firePawn2.getImageView(), 1, 1);
+            board.add(firePawn3.getImageView(), 2, 1);
+            board.add(firePawn4.getImageView(), 3, 1);
+            board.add(firePawn5.getImageView(), 4, 1);
+            board.add(firePawn6.getImageView(), 5, 1);
+            board.add(firePawn7.getImageView(), 6, 1);
+            board.add(firePawn8.getImageView(), 7, 1);
+            board.add(fireKnight1.getImageView(), 1, 0);
+            board.add(fireKnight2.getImageView(), 6, 0);
+            board.add(fireBishop1.getImageView(), 2, 0);
+            board.add(fireBishop2.getImageView(), 5, 0);
+            board.add(fireRook1.getImageView(), 0, 0);
+            board.add(fireRook2.getImageView(), 7, 0);
+            board.add(fireQueen.getImageView(), 3, 0);
+            board.add(fireKing.getImageView(), 4, 0);
         }
         else {
             WaterPawn waterPawn1 = new WaterPawn();
@@ -327,25 +355,25 @@ public class ElementalChess extends Application {
             WaterRook waterRook2 = new WaterRook();
             WaterQueen waterQueen = new WaterQueen();
             WaterKing waterKing = new WaterKing();
-            board.add(waterPawn1.getImageViewWP(), 0, 1);
-            board.add(waterPawn2.getImageViewWP(), 1, 1);
-            board.add(waterPawn3.getImageViewWP(), 2, 1);
-            board.add(waterPawn4.getImageViewWP(), 3, 1);
-            board.add(waterPawn5.getImageViewWP(), 4, 1);
-            board.add(waterPawn6.getImageViewWP(), 5, 1);
-            board.add(waterPawn7.getImageViewWP(), 6, 1);
-            board.add(waterPawn8.getImageViewWP(), 7, 1);
-            board.add(waterKnight1.getImageViewWN(), 1, 0);
-            board.add(waterKnight2.getImageViewWN(), 6, 0);
-            board.add(waterBishop1.getImageViewWB(), 2, 0);
-            board.add(waterBishop2.getImageViewWB(), 5, 0);
-            board.add(waterRook1.getImageViewWR(), 0, 0);
-            board.add(waterRook2.getImageViewWR(), 7, 0);
-            board.add(waterQueen.getImageViewWQ(), 3, 0);
-            board.add(waterKing.getImageViewWK(), 4, 0);
+            board.add(waterPawn1.getImageView(), 0, 1);
+            board.add(waterPawn2.getImageView(), 1, 1);
+            board.add(waterPawn3.getImageView(), 2, 1);
+            board.add(waterPawn4.getImageView(), 3, 1);
+            board.add(waterPawn5.getImageView(), 4, 1);
+            board.add(waterPawn6.getImageView(), 5, 1);
+            board.add(waterPawn7.getImageView(), 6, 1);
+            board.add(waterPawn8.getImageView(), 7, 1);
+            board.add(waterKnight1.getImageView(), 1, 0);
+            board.add(waterKnight2.getImageView(), 6, 0);
+            board.add(waterBishop1.getImageView(), 2, 0);
+            board.add(waterBishop2.getImageView(), 5, 0);
+            board.add(waterRook1.getImageView(), 0, 0);
+            board.add(waterRook2.getImageView(), 7, 0);
+            board.add(waterQueen.getImageView(), 3, 0);
+            board.add(waterKing.getImageView(), 4, 0);
         }
     }
- 
+
     /**
      * @param args the command line arguments
      */

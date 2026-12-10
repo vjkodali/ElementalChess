@@ -20,7 +20,7 @@ public class FireBishop extends Bishop {
         imageViewFB.setFitWidth(75);
         imageViewFB.setFitHeight(75);
     }
-    public ImageView getImageViewFB() {
+    public ImageView getImageView() {
         return imageViewFB;
     }
 }
