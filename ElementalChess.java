@@ -41,10 +41,12 @@ public class ElementalChess extends Application {
         player1Label.setFont(Font.font(null, FontWeight.BOLD, 24));
         mainLayout.setPadding(new Insets(10));
         GridPane root = new GridPane();
+        //Using nested for loops to create the chess board graphic.
         for (int rank = 0; rank < 8; rank++) {
             for (int file = 0; file < 8; file++) {
                 Pane square = new Pane();
                 square.setPrefSize(75, 75);
+                //Creating the checkerboard pattern.
                 if((file + rank) % 2 == 0) {
                     square.setStyle("-fx-background-color: #EEEED2;");
                 }
@@ -58,6 +60,7 @@ public class ElementalChess extends Application {
         newGame.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 25px; -fx-background-radius: 15px; -fx-border-radius: 15px;");
         newGame.setTranslateY(newGame.getTranslateY() + 100);
           newGame.setOnAction(event -> {
+              //This boolean condition is to ensure the menu does not generate multiple times if repeatedly clicking "New Game".
             if (isFirstClick) {
                Label inputPlayer = new Label("Please enter a name and element for Player 1:");
                inputPlayer.setFont(Font.font(null, FontWeight.BOLD, 24));
@@ -77,6 +80,7 @@ public class ElementalChess extends Application {
                confirmPlayer1.setTranslateY(inputPlayer.getTranslateY() + 10);
                boolean[] isPlayer1 = {true};
                confirmPlayer1.setOnAction(e -> {
+                   //This condition differentiates between Player 1 and Player 2 behavior for the menu.
                    if (isPlayer1[0]) {
                    player1.setName(player1Name.getText());
                    player1.setElement(elementChoiceBox.getValue());
@@ -91,8 +95,10 @@ public class ElementalChess extends Application {
                        player2.setElement(elementChoiceBox.getValue());
                        startNewGame.getChildren().clear();
                        startNewGame.getChildren().add(newGame);
+                       //Changing the labels at the chessboard UI.
                        player1Label.setText(player1.getName() + " (" + player1.getElement() + ")");
                        player2Label.setText(player2.getName() + " (" + player2.getElement() + ")");
+                       //Setting up the board with the correct color pieces for each player.
                        startGame(player1.getElement(), player2.getElement(), root);
                        Label selectPieceToMove = new Label("Please enter a move:");
                        selectPieceToMove.setFont(Font.font(null, FontWeight.BOLD, 24));
@@ -118,6 +124,7 @@ public class ElementalChess extends Application {
                        playMove.setOnAction(event2 -> {
                            int targetColumn = Integer.parseInt(whereToMovePieceColumn.getText());
                            int targetRow = Integer.parseInt(whereToMovePieceRow.getText());
+                           //Removes a piece if it is on the target square (captured).
                            root.getChildren().removeIf(node -> 
                                 node instanceof ImageView &&
                                 GridPane.getColumnIndex(node) != null && GridPane.getColumnIndex(node) == targetColumn &&
@@ -125,13 +132,12 @@ public class ElementalChess extends Application {
                             );
                            int startingColumn = Integer.parseInt(pieceToMoveColumn.getText());
                            int startingRow = Integer.parseInt(pieceToMoveRow.getText());
+                           //Moves a piece to another square in the grid.
                            for (Node node : root.getChildren()) {
                                 if (node instanceof ImageView) {
-                                    int col = GridPane.getColumnIndex(node) == null
-                                        ? 0 : GridPane.getColumnIndex(node);
+                                    int col = GridPane.getColumnIndex(node) == null ? 0 : GridPane.getColumnIndex(node);
 
-                                    int row = GridPane.getRowIndex(node) == null
-                                        ? 0 : GridPane.getRowIndex(node);
+                                    int row = GridPane.getRowIndex(node) == null ? 0 : GridPane.getRowIndex(node);
 
                                     if (col == startingColumn && row == startingRow) {
                                         GridPane.setColumnIndex(node, targetColumn);
@@ -151,6 +157,7 @@ public class ElementalChess extends Application {
                    }
                    isPlayer1[0] = !isPlayer1[0];
                    });
+               //Makes the "New Game" button unclickable.
                 isFirstClick = false;
             }
         });
@@ -166,6 +173,7 @@ public class ElementalChess extends Application {
         primaryStage.show();
     }
     
+    //This method handles setting up the pieces in the board for all possible board setups.
     public void startGame(String player1Element, String player2Element, GridPane board)
     {
         if (player1Element.equals("Earth")) {
